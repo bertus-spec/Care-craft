@@ -1,0 +1,600 @@
+/* ===== REPORT PAGE STYLES ===== */
+
+/* Report Page Styles */
+
+/* Additional responsive improvements */
+@media (max-width: 768px) {
+    .summary-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .category-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .category-amount {
+        align-self: flex-end;
+        font-size: 16px;
+    }
+
+    .allocation-item {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+    .allocation-bar {
+        width: 100%;
+        margin: 0;
+    }
+
+    .audit-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+}
+
+/* Enhanced animations and transitions */
+.category-item, .allocation-item, .report-item, .audit-card, .contact-card {
+    transition: all 0.3s ease;
+}
+
+.category-item:hover, .report-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Loading animation for buttons */
+.loading {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Enhanced button styles */
+.btn-icon {
+    font-size: 16px;
+    margin-right: 4px;
+}
+
+/* Improved accessibility */
+.category-item:focus,
+.report-item:focus,
+.audit-download-btn:focus,
+.contact-btn:focus {
+    outline: 2px solid #4285f4;
+    outline-offset: 2px;
+}
+
+/* Print styles for reports */
+@media print {
+    .mobile-header,
+    .bottom-nav,
+    .share-btn,
+    .back-btn {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0;
+        padding: 20px;
+    }
+
+    .category-item,
+    .allocation-item,
+    .report-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+.report-header {
+    background: linear-gradient(135deg, #4285f4, #5aa3f0);
+    color: white;
+    padding: 24px 20px;
+    border-radius: 0 0 24px 24px;
+    margin-bottom: 20px;
+}
+
+.report-header h1 {
+    margin: 0 0 8px 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.report-header p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 14px;
+}
+
+.report-period {
+    margin-top: 16px;
+}
+
+.report-period select {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.report-period select option {
+    background: #4285f4;
+    color: white;
+}
+
+.impact-summary {
+    margin: 20px;
+}
+
+.summary-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.summary-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+}
+
+.period-badge {
+    background: #e6f3ff;
+    color: #4285f4;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.summary-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 24px;
+    font-weight: 900;
+    color: #4285f4;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #666;
+    font-weight: 600;
+}
+
+.category-breakdown {
+    margin: 20px;
+}
+
+.category-breakdown h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.category-item {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.category-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.category-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.category-details h3 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #333;
+}
+
+.category-details p {
+    margin: 0;
+    font-size: 12px;
+    color: #666;
+}
+
+.category-amount {
+    font-size: 18px;
+    font-weight: 900;
+    color: #4285f4;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4285f4, #5aa3f0);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.category-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.percentage {
+    font-size: 14px;
+    font-weight: 700;
+    color: #4285f4;
+}
+
+.beneficiaries {
+    font-size: 12px;
+    color: #666;
+}
+
+.fund-allocation {
+    margin: 20px;
+}
+
+.fund-allocation h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.allocation-table {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.allocation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.allocation-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.allocation-bar {
+    flex: 1;
+    margin: 0 16px;
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.allocation-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #28a745, #34ce57);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.allocation-amount {
+    font-size: 14px;
+    font-weight: 700;
+    color: #28a745;
+    min-width: 40px;
+    text-align: right;
+}
+
+.recent-reports {
+    margin: 20px;
+}
+
+.recent-reports h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.report-item {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.report-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.report-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.report-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.report-details {
+    flex: 1;
+}
+
+.report-details h3 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #333;
+}
+
+.report-details p {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.4;
+}
+
+.report-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    color: #999;
+}
+
+.report-arrow {
+    font-size: 18px;
+    color: #ccc;
+}
+
+.audit-section {
+    margin: 20px;
+}
+
+.audit-section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.audit-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.audit-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.audit-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: #e6f3ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.audit-title h3 {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+}
+
+.audit-title p {
+    margin: 0;
+    font-size: 12px;
+    color: #666;
+}
+
+.audit-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.status-badge {
+    background: #d4edda;
+    color: #155724;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.audit-date {
+    font-size: 12px;
+    color: #666;
+}
+
+.audit-download-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #4285f4, #5aa3f0);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.2s ease;
+}
+
+.audit-download-btn:hover {
+    transform: translateY(-1px);
+}
+
+.contact-section {
+    margin: 20px;
+    margin-bottom: 100px;
+}
+
+.contact-card {
+    background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+    color: white;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+}
+
+.contact-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.contact-card p {
+    margin: 0 0 20px 0;
+    opacity: 0.9;
+    font-size: 14px;
+}
+
+.contact-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.contact-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+/* Share button */
+.share-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.share-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Back button */
+.back-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}

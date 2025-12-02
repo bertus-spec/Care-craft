@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerajinan & Makanan - CARE CRAFT</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cart.css">
+    <style>
+        .search-section {
+            background: white;
+            padding: 20px 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .filter-btn {
+            background: #f0f0f0;
+            color: #666;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: #4285f4;
+            color: white;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 16px;
+            margin-bottom: 16px;
+        }
+
+        .products-count {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .sort-btn {
+            background: #f0f0f0;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .product-item {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+            border: 1px solid #e6e6e6;
+            transition: box-shadow 0.3s ease;
+            margin-bottom: 16px;
+        }
+
+        .product-item:hover {
+            box-shadow: 0 8px 28px rgba(66, 133, 244, 0.3);
+        }
+
+        .product-image-large {
+            height: 140px;
+            background: linear-gradient(45deg, #4285f4, #5aa3f0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+        }
+
+        .product-details {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 900;
+            color: #4285f4;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-outline {
+            flex: 1;
+            background: transparent;
+            border: 2px solid #4285f4;
+            color: #4285f4;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: #4285f4;
+            color: white;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: #4285f4;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #3367d6;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <div class="header-content">
+            <button class="back-btn" onclick="history.back()" style="background: rgba(255,255,255,0.2); border: none; border-radius: 50%; width: 32px; height: 32px; color: white; font-size: 16px; cursor: pointer; margin-right: 12px;">←</button>
+            <div class="logo">CARE CRAFT</div>
+            <div class="header-actions">
+                <button class="cart-btn" onclick="toggleCart()">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="profile-btn" onclick="goToProfile()" id="profileBtn">👤</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Search Section -->
+        <section class="search-section">
+            <input type="text" class="search-input" placeholder="Cari produk..." id="searchInput" onkeyup="filterProducts()">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="setFilter('all')">Semua</button>
+                <button class="filter-btn" onclick="setFilter('crafts')">Kerajinan</button>
+                <button class="filter-btn" onclick="setFilter('food')">Makanan</button>
+                <button class="filter-btn" onclick="setFilter('textile')">Tekstil</button>
+                <button class="filter-btn" onclick="setFilter('organic')">Organik</button>
+            </div>
+        </section>
+
+        <!-- Products Header -->
+        <div class="products-header">
+            <div class="products-count" id="productsCount">Menampilkan 12 produk</div>
+            <button class="sort-btn" onclick="toggleSort()">Urutkan ▼</button>
+        </div>
+
+        <!-- Products List -->
+        <div class="products-container" id="productsContainer">
+            <!-- Products will be populated by JavaScript -->
+        </div>
+
+        <!-- No Results Message -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <h3>Tidak ada produk ditemukan</h3>
+            <p>Coba ubah kata kunci pencarian atau filter</p>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="navbar fixed-bottom navbar-light bg-light border-top">
+        <div class="container-fluid">
+            <div class="navbar-nav w-100 justify-content-around">
+                <a class="nav-link text-center px-0" onclick="window.location.href='index.html'; scrollToTop();">
+                    <div class="nav-icon mb-1 fs-4">🏠</div>
+                    <div class="nav-label small fw-medium">Beranda</div>
+                </a>
+                <a class="nav-link text-center px-0" onclick="window.location.href='index.html#donationSection'">
+                    <div class="nav-icon mb-1 fs-4">❤️</div>
+                    <div class="nav-label small fw-medium">Donasi</div>
+                </a>
+                <a class="nav-link text-center active px-0" onclick="window.location.href='products-detail.html'">
+                    <div class="nav-icon mb-1 fs-4">🛍️</div>
+                    <div class="nav-label small fw-medium">Produk</div>
+                </a>
+                <a class="nav-link text-center px-0" onclick="window.location.href='geo-info.html'">
+                    <div class="nav-icon mb-1 fs-4">ℹ️</div>
+                    <div class="nav-label small fw-medium">Info</div>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <script src="authentication.js"></script>
+    <script src="script.js"></script>
+    <script src="script-animations.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        let currentFilter = 'all';
+        let currentSort = 'name';
+        let products = [];
+
+        // Function to load products from server
+        async function loadProducts() {
+            try {
+                const response = await fetch('server_side/read_products.php');
+                const data = await response.json();
+                if (data.success) {
+                    products = data.data;
+                    renderProducts();
+                } else {
+                    console.error('Failed to load products:', data.message);
+                    showToast('Gagal memuat produk');
+                }
+            } catch (error) {
+                console.error('Error loading products:', error);
+                showToast('Error memuat produk');
+            }
+        }
+
+        let filteredProducts = [...products];
+
+        function renderProducts() {
+            const container = document.getElementById('productsContainer');
+            container.innerHTML = '';
+
+            filteredProducts.forEach(product => {
+                const productHTML = `
+                    <div class="product-item">
+                        <div class="product-image-large"><img src="${product.image}" alt="${product.name}" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;"></div>
+                        <div class="product-details">
+                            <h3 class="product-name">${product.name}</h3>
+                            <p class="product-description">${product.description}</p>
+                            <div class="product-meta">
+                                <div class="product-price">Rp ${product.price.toLocaleString()}</div>
+                                <div class="product-rating">⭐ ${product.rating}</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn-outline" onclick="viewProduct('${product.id}')">Lihat Detail</button>
+                                <button class="btn-primary" onclick="addToCart('${product.id}', ${product.price}, '${product.name}', '${product.image.replace(/'/g, "\\'").replace(/"/g, '\\"')}')">Beli</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += productHTML;
+            });
+
+            updateProductsCount();
+        }
+
+        function filterProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+
+            filteredProducts = products.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm) ||
+                                    product.description.toLowerCase().includes(searchTerm);
+                const matchesFilter = currentFilter === 'all' || product.category === currentFilter;
+                return matchesSearch && matchesFilter;
+            });
+
+            renderProducts();
+
+            const noResults = document.getElementById('noResults');
+            noResults.style.display = filteredProducts.length === 0 ? 'block' : 'none';
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            filterProducts();
+        }
+
+        function toggleSort() {
+            // Simple sort toggle for demo
+            if (currentSort === 'name') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+                currentSort = 'price';
+            } else {
+                filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                currentSort = 'name';
+            }
+            renderProducts();
+        }
+
+        function updateProductsCount() {
+            const count = document.getElementById('productsCount');
+            count.textContent = `Menampilkan ${filteredProducts.length} produk`;
+        }
+
+        function viewProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                showToast(`Melihat detail ${product.name}`);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1654 @@
+    <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Donasi - CARE CRAFT</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cart.css">
+    <style>
+        /* Professional Donation UI Styles */
+        .donation-tabs {
+            display: flex;
+            overflow-x: auto;
+            padding: 0 20px;
+            margin-bottom: 32px;
+            gap: 12px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .donation-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .donation-tab {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            color: #495057;
+            border: 2px solid transparent;
+            padding: 14px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .donation-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .donation-tab:hover::before {
+            left: 100%;
+        }
+
+        .donation-tab.active {
+            background: linear-gradient(135deg, #4285f4, #5aa3f0);
+            color: white;
+            border-color: #4285f4;
+            box-shadow: 0 4px 20px rgba(66, 133, 244, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .donation-tab:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .donation-content {
+            display: none;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .donation-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Enhanced Project Cards */
+        .project-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            margin: 24px 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255,255,255,0.8);
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4285f4, #5aa3f0, #2563eb, #1e40af);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .project-info {
+            padding: 24px;
+        }
+
+        .project-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #4285f4, #5aa3f0);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
+        }
+
+        .project-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #2d3748;
+            margin-bottom: 12px;
+            line-height: 1.3;
+            background: linear-gradient(135deg, #2d3748, #4a5568);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .project-description {
+            color: #718096;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        /* Enhanced Progress Container */
+        .progress-container {
+            margin-bottom: 24px;
+            background: #f7fafc;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .progress-info span:first-child {
+            color: #4a5568;
+        }
+
+        .progress-info span:last-child {
+            color: #2d3748;
+            font-weight: 700;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #edf2f7;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #48bb78, #38a169, #2f855a);
+            border-radius: 20px;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .progress-stats .amount {
+            color: #2d3748;
+        }
+
+        .progress-stats .percentage {
+            color: #48bb78;
+            font-weight: 700;
+        }
+
+        /* Enhanced Donation Form */
+        .donation-form {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            border-radius: 24px;
+            padding: 32px;
+            margin: 32px 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .donation-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4285f4, #5aa3f0, #2563eb, #1e40af);
+        }
+
+        .donation-form h3 {
+            text-align: center;
+            margin-bottom: 24px;
+            color: #2d3748;
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .amount-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .amount-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            color: #4a5568;
+            padding: 16px 20px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .amount-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .amount-btn:hover::before {
+            left: 100%;
+        }
+
+        .amount-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            border-color: #4285f4;
+        }
+
+        .amount-btn.selected {
+            background: linear-gradient(135deg, #4285f4, #5aa3f0);
+            color: white;
+            border-color: #4285f4;
+            box-shadow: 0 8px 24px rgba(66, 133, 244, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .custom-amount {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 16px 0;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .custom-amount:focus {
+            outline: none;
+            border-color: #4285f4;
+            box-shadow: 0 8px 24px rgba(66, 133, 244, 0.2);
+        }
+
+        .donation-btn {
+            background: linear-gradient(135deg, #4285f4, #5aa3f0);
+            color: white;
+            border: none;
+            padding: 18px 32px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 24px rgba(66, 133, 244, 0.4);
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .donation-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .donation-btn:hover::before {
+            left: 100%;
+        }
+
+        .donation-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(102, 126, 234, 0.5);
+        }
+
+        .donation-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Enhanced Info Cards Grid */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 24px 16px;
+        }
+
+        /* Section Improvements */
+        .section {
+            padding: 0 16px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #2d3748;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #4285f4, #5aa3f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: #718096;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        /* Responsive Design Enhancements */
+        @media (max-width: 768px) {
+            .donation-tabs {
+                padding: 0 16px;
+                margin-bottom: 24px;
+            }
+
+            .donation-tab {
+                padding: 12px 20px;
+                font-size: 13px;
+            }
+
+            .project-card {
+                margin: 16px 8px;
+            }
+
+            .project-info {
+                padding: 20px;
+            }
+
+            .project-title {
+                font-size: 18px;
+            }
+
+            .donation-form {
+                margin: 24px 8px;
+                padding: 24px;
+            }
+
+            .info-cards {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                margin: 16px 8px;
+            }
+
+            .section {
+                padding: 0 8px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .amount-options {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .donation-tabs {
+                padding: 0 12px;
+            }
+
+            .donation-tab {
+                padding: 10px 16px;
+                font-size: 12px;
+            }
+
+            .project-card {
+                margin: 12px 4px;
+                border-radius: 20px;
+            }
+
+            .project-info {
+                padding: 16px;
+            }
+
+            .project-title {
+                font-size: 16px;
+            }
+
+            .donation-form {
+                margin: 20px 4px;
+                padding: 20px;
+                border-radius: 20px;
+            }
+
+            .amount-options {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .amount-btn {
+                padding: 14px 16px;
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+            .section-subtitle {
+                font-size: 14px;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        /* Success Animation */
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .success-animation {
+            animation: successPulse 0.6s ease-in-out;
+        }
+
+        /* Modal Donation Styles */
+        .donation-modal {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donation-modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .donation-modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 0;
+            max-width: 90%;
+            max-height: 90%;
+            width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .donation-modal.show .donation-modal-content {
+            transform: scale(1);
+        }
+
+        .donation-modal-header {
+            background: linear-gradient(135deg, #4285f4, #34a853);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .donation-modal-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .donation-modal-header p {
+            margin: 8px 0 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .donation-modal-close {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .donation-modal-close:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .donation-modal-body {
+            padding: 24px;
+        }
+
+        .donation-modal .amount-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .donation-modal .amount-btn {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            color: #333;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .donation-modal .amount-btn:hover {
+            background: #e3f2fd;
+            border-color: #4285f4;
+            transform: translateY(-2px);
+        }
+
+        .donation-modal .amount-btn.selected {
+            background: #4285f4;
+            color: white;
+            border-color: #4285f4;
+        }
+
+        .donation-modal .custom-amount {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            margin: 12px 0;
+            box-sizing: border-box;
+        }
+
+        .donation-modal-footer {
+            padding: 20px 24px 24px 24px;
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .donation-modal .donation-btn {
+            background: linear-gradient(135deg, #4285f4, #34a853);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(66, 133, 244, 0.3);
+            width: 100%;
+        }
+
+        .donation-modal .donation-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(66, 133, 244, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .donation-modal .amount-options {
+                grid-template-columns: 1fr;
+            }
+
+            .donation-modal-content {
+                width: 95%;
+                margin: 20px;
+            }
+
+            .donation-modal-header h3 {
+                font-size: 16px;
+            }
+
+            .donation-modal .amount-btn {
+                padding: 14px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .donation-modal-content {
+                width: 100%;
+                height: 100%;
+                max-width: none;
+                max-height: none;
+                border-radius: 0;
+                margin: 0;
+            }
+
+            .donation-modal-header,
+            .donation-modal-body,
+            .donation-modal-footer {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <div class="header-content">
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu">
+                &#9776;
+            </button>
+            <div class="logo">CARE CRAFT</div>
+            <div class="header-actions">
+                <button class="cart-btn" onclick="toggleCart()">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="profile-btn" onclick="goToProfile()" id="profileBtn">👤</button>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Donation Modal -->
+    <div id="donationModal" class="donation-modal">
+        <div class="donation-modal-content">
+            <div class="donation-modal-header">
+                <h3 id="modalTitle">Pilih Jumlah Donasi</h3>
+                <p id="modalCategory">Kategori donasi</p>
+                <button class="donation-modal-close" onclick="closeDonationModal()">&times;</button>
+            </div>
+            <div class="donation-modal-body">
+                <div class="amount-options">
+                    <button class="amount-btn" onclick="selectModalAmount(this, 100000)">Rp 100rb</button>
+                    <button class="amount-btn" onclick="selectModalAmount(this, 250000)">Rp 250rb</button>
+                    <button class="amount-btn" onclick="selectModalAmount(this, 500000)">Rp 500rb</button>
+                    <button class="amount-btn" onclick="selectModalAmount(this, 1000000)">Rp 1jt</button>
+                </div>
+                <input type="number" class="custom-amount" placeholder="Atau masukkan jumlah custom" id="modalCustomAmount">
+            </div>
+            <div class="donation-modal-footer">
+                <button class="donation-btn" onclick="processModalDonation()">Donasi Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Donation Invoice Modal -->
+    <div id="donationInvoiceModal" class="modal donation-invoice-modal" style="
+        display: none;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.6);
+        z-index: 5500;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        backdrop-filter: blur(8px);
+    ">
+        <div class="modal-content" style="
+            background: white;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        ">
+            <div class="modal-header" style="padding: 24px; border-bottom: 1px solid #f0f0f0; background: linear-gradient(135deg, #27ae60, #2ecc71); border-radius: 24px 24px 0 0; color: white; display: flex; justify-content: space-between; align-items: center;">
+                <h2 class="modal-title" style="font-size: 24px; font-weight: 800; margin: 0;">🧾 Bukti Donasi</h2>
+                <button class="close-btn close-donation-invoice" onclick="closeDonationInvoiceModal()" type="button" style="background: rgba(255,255,255,0.2); border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 24px; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">&times;</button>
+            </div>
+            <div class="donation-invoice-content" style="padding: 24px;">
+                <!-- Donation Invoice Header -->
+                <div class="donation-invoice-header" style="margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid #27ae60;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                        <div>
+                            <h3 style="font-size: 20px; font-weight: 800; color: #27ae60; margin: 0 0 4px 0;">CARE CRAFT</h3>
+                            <p style="font-size: 12px; color: #666; margin: 0;">Platform Donasi & Belanja Produk UMKM</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 14px; font-weight: 700; color: #333;">Donasi #<span id="invoiceId">DON-XXXX</span></div>
+                            <div style="font-size: 12px; color: #666;"><span id="invoiceDate">Tanggal</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Donor Information -->
+                <div class="donor-info" style="margin-bottom: 24px;">
+                    <h4 style="font-size: 16px; font-weight: 700; color: #333; margin: 0 0 12px 0;">Informasi Donatur</h4>
+                    <div style="font-size: 14px; color: #666;">
+                        <div style="font-weight: 600; color: #333; margin-bottom: 4px;"><span id="donorName">Nama Donatur</span></div>
+                        <div><span id="donorEmail">email@donatur.com</span></div>
+                        <div><span id="donorPhone">+62 xxx-xxxx-xxxx</span></div>
+                    </div>
+                </div>
+
+                <!-- Donation Details -->
+                <div class="donation-details" style="margin-bottom: 24px;">
+                    <h4 style="font-size: 16px; font-weight: 700; color: #333; margin: 0 0 16px 0;">Detail Donasi</h4>
+                    <div style="background: #f8f9fa; border-radius: 12px; padding: 16px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="font-weight: 600; color: #333;">Kategori:</span>
+                            <span style="color: #666;"><span id="donationCategory">Kategori</span></span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="font-weight: 600; color: #333;">Program:</span>
+                            <span style="color: #666;"><span id="donationProject">Program Donasi</span></span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="font-weight: 600; color: #333;">Metode Pembayaran:</span>
+                            <span style="color: #666;">Saldo CARE CRAFT</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 900; color: #27ae60; border-top: 1px solid #e0e0e0; padding-top: 12px; margin-top: 12px;">
+                            <span>Jumlah Donasi:</span>
+                            <span>Rp <span id="donationAmount">0</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status & Notes -->
+                <div class="donation-footer" style="background: #f8f9fa; border-radius: 12px; padding: 16px; margin-top: 24px;">
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                        <span style="color: #27ae60; font-size: 18px;">✅</span>
+                        <span style="font-size: 14px; font-weight: 600; color: #333;">Donasi Berhasil</span>
+                    </div>
+                    <p style="font-size: 12px; color: #666; margin: 0; line-height: 1.5;">
+                        Terima kasih atas donasi Anda untuk <span id="projectName">program ini</span>.
+                        Donasi Anda akan membantu program ini berkembang dan memberikan manfaat bagi masyarakat.
+                    </p>
+                </div>
+            </div>
+
+            <div class="modal-footer" style="padding: 24px; border-top: 1px solid #f0f0f0; background: #f8f9fa; border-radius: 0 0 24px 24px; display: flex; gap: 12px;">
+                <button onclick="printDonationInvoice()" style="flex: 1; background: #28a745; color: white; border: none; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    🖨️ Print Bukti Donasi
+                </button>
+                <button class="close-invoice-btn" onclick="closeDonationInvoiceModal()" style="flex: 1; background: #27ae60; color: white; border: none; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s ease;">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <video id="hero-video" autoplay loop muted playsinline>
+                <source src="asset/Video/Donations.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="hero-content">
+                <h1 class="hero-title">Mari Berdonasi</h1>
+                <p class="hero-subtitle">Pilih kategori donasi yang ingin Anda dukung</p>
+            </div>
+        </section>
+
+        <!-- Donation Tabs -->
+        <div class="donation-tabs">
+            <button class="donation-tab active" onclick="showDonationTab('pembangunan')">🏗️ Pembangunan</button>
+            <button class="donation-tab" onclick="showDonationTab('kesehatan')">🏥 Kesehatan</button>
+            <button class="donation-tab" onclick="showDonationTab('makanan')">🍚 Makanan</button>
+            <button class="donation-tab" onclick="showDonationTab('pendidikan')">📚 Pendidikan</button>
+            <button class="donation-tab" onclick="showDonationTab('ekonomi')">💼 Ekonomi</button>
+            <button class="donation-tab" onclick="showDonationTab('bencana')">🚨 Bencana</button>
+        </div>
+
+        <!-- Donation Content -->
+        <div id="pembangunan" class="donation-content active">
+            <section class="section">
+                <h2 class="section-title">Pembangunan Infrastruktur</h2>
+                <p class="section-subtitle">Bantu bangun jalan, jembatan, dan fasilitas umum di pedalaman</p>
+
+                <!-- Project Card -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&h=200&fit=crop" alt="Pembangunan Infrastruktur" class="project-image">
+                    <div class="project-info">
+                        <div class="project-category">🏗️ Infrastruktur</div>
+                        <h3 class="project-title">Pembangunan Jalan Menuju Desa Terpencil</h3>
+                        <p class="project-description">Proyek pembangunan jalan sepanjang 5km yang menghubungkan 3 desa terpencil dengan akses transportasi yang lebih baik untuk anak-anak sekolah dan distribusi kebutuhan pokok.</p>
+
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span>Terkumpul</span>
+                                <span>Target: Rp 150.000.000</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 67%"></div>
+                            </div>
+                            <div class="progress-info">
+                                <span>Rp 100.000.000</span>
+                                <span>67% dari target</span>
+                            </div>
+                        </div>
+
+                        <button class="donation-btn" onclick="openDonationModal('Pembangunan Jalan Menuju Desa Terpencil', '🏗️ Pembangunan')">🎯 Donasi</button>
+                    </div>
+                </div>
+
+                <div class="info-cards">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&h=200&fit=crop" alt="Jalan Desa" class="project-image">
+                        <div class="project-info">
+                            <div class="project-category">🏗️ Infrastruktur</div>
+                            <h3 class="project-title">Perbaikan Jalan Menuju Sekolah</h3>
+                            <p class="project-description">Jalan desa yang rusak membuat transportasi sulit. Banyak anak tidak bisa sekolah karena jarak yang jauh dan kondisi jalan yang buruk.</p>
+
+                            <div class="progress-container">
+                                <div class="progress-info">
+                                    <span>Terkumpul</span>
+                                    <span>Target: Rp 50.000.000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%"></div>
+                                </div>
+                                <div class="progress-info">
+                                    <span>Rp 37.500.000</span>
+                                    <span>75% dari target</span>
+                                </div>
+                            </div>
+
+                            <button class="donation-btn" onclick="openDonationModal('Perbaikan Jalan Menuju Sekolah', '🏗️ Pembangunan')">🎯 Donasi</button>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=200&fit=crop" alt="Jembatan" class="project-image">
+                        <div class="project-info">
+                            <div class="project-category">🏗️ Infrastruktur</div>
+                            <h3 class="project-title">Pembangunan Jembatan Penghubung</h3>
+                            <p class="project-description">Jembatan yang rapuh atau tidak ada sama sekali menghambat akses ke fasilitas kesehatan dan pasar.</p>
+
+                            <div class="progress-container">
+                                <div class="progress-info">
+                                    <span>Terkumpul</span>
+                                    <span>Target: Rp 80.000.000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 45%"></div>
+                                </div>
+                                <div class="progress-info">
+                                    <span>Rp 36.000.000</span>
+                                    <span>45% dari target</span>
+                                </div>
+                            </div>
+
+                            <button class="donation-btn" onclick="openDonationModal('Pembangunan Jembatan Penghubung', '🏗️ Pembangunan')">🎯 Donasi</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="donation-form">
+                    <h3 style="text-align: center; margin-bottom: 20px; color: #4285f4;">Pilih Jumlah Donasi</h3>
+                    <div class="amount-options">
+                        <button class="amount-btn" onclick="selectAmount(this, 100000)">Rp 100rb</button>
+                        <button class="amount-btn" onclick="selectAmount(this, 250000)">Rp 250rb</button>
+                        <button class="amount-btn" onclick="selectAmount(this, 500000)">Rp 500rb</button>
+                    </div>
+                    <input type="number" class="custom-amount" placeholder="Atau masukkan jumlah custom" id="customAmountPembangunan">
+                    <button class="donation-btn" style="width: 100%; margin-top: 20px;" onclick="processAuthenticatedDonation(null, getSelectedAmount(), 'Donasi kategori pembangunan')">Donasi Sekarang</button>
+                </div>
+            </section>
+        </div>
+
+        <div id="kesehatan" class="donation-content">
+            <section class="section">
+                <h2 class="section-title">Bantuan Kesehatan</h2>
+                <p class="section-subtitle">Dukung fasilitas kesehatan dan program kesehatan masyarakat</p>
+
+                <!-- Project Card -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop" alt="Bantuan Kesehatan" class="project-image">
+                    <div class="project-info">
+                        <div class="project-category">🏥 Kesehatan</div>
+                        <h3 class="project-title">Pembangunan Poskesdes Terpadu</h3>
+                        <p class="project-description">Pembangunan pos kesehatan desa dengan fasilitas pemeriksaan kesehatan, obat-obatan, dan tenaga medis untuk melayani 5 desa terpencil di wilayah pegunungan.</p>
+
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span>Terkumpul</span>
+                                <span>Target: Rp 200.000.000</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%"></div>
+                            </div>
+                            <div class="progress-info">
+                                <span>Rp 90.000.000</span>
+                                <span>45% dari target</span>
+                            </div>
+                        </div>
+
+                        <button class="donation-btn" onclick="openDonationModal('Pembangunan Poskesdes Terpadu', '🏥 Kesehatan')">🎯 Donasi</button>
+                    </div>
+                </div>
+
+                <div class="info-cards">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop" alt="Puskesmas" class="project-image">
+                        <div class="project-info">
+                            <div class="project-category">🏥 Kesehatan</div>
+                            <h3 class="project-title">Peningkatan Fasilitas Puskesmas</h3>
+                            <p class="project-description">Puskesmas sering kekurangan obat dan tenaga medis. Jarak yang jauh membuat masyarakat sulit mendapatkan pelayanan kesehatan.</p>
+
+                            <div class="progress-container">
+                                <div class="progress-info">
+                                    <span>Terkumpul</span>
+                                    <span>Target: Rp 120.000.000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%"></div>
+                                </div>
+                                <div class="progress-info">
+                                    <span>Rp 72.000.000</span>
+                                    <span>60% dari target</span>
+                                </div>
+                            </div>
+
+                            <button class="donation-btn" onclick="openDonationModal('Peningkatan Fasilitas Puskesmas', '🏥 Kesehatan')">🎯 Donasi</button>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=400&h=200&fit=crop" alt="Program Kesehatan" class="project-image">
+                        <div class="project-info">
+                            <div class="project-category">🏥 Kesehatan</div>
+                            <h3 class="project-title">Program Kesehatan Preventif</h3>
+                            <p class="project-description">Program kesehatan preventif seperti imunisasi dan edukasi gizi sangat dibutuhkan untuk mencegah penyakit.</p>
+
+                            <div class="progress-container">
+                                <div class="progress-info">
+                                    <span>Terkumpul</span>
+                                    <span>Target: Rp 60.000.000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%"></div>
+                                </div>
+                                <div class="progress-info">
+                                    <span>Rp 51.000.000</span>
+                                    <span>85% dari target</span>
+                                </div>
+                            </div>
+
+                            <button class="donation-btn" onclick="openDonationModal('Program Kesehatan Preventif', '🏥 Kesehatan')">🎯 Donasi</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="donation-form">
+                    <h3 style="text-align: center; margin-bottom: 20px; color: #4285f4;">Pilih Jumlah Donasi</h3>
+                    <div class="amount-options">
+                        <button class="amount-btn" onclick="selectAmount(this, 100000)">Rp 100rb</button>
+                        <button class="amount-btn" onclick="selectAmount(this, 250000)">Rp 250rb</button>
+                        <button class="amount-btn" onclick="selectAmount(this, 500000)">Rp 500rb</button>
+                    </div>
+                    <input type="number" class="custom-amount" placeholder="Atau masukkan jumlah custom" id="customAmountKesehatan">
+                    <button class="donation-btn" style="width: 100%; margin-top: 20px;" onclick="processAuthenticatedDonation(null, getSelectedAmount(), 'Donasi kategori kesehatan')">Donasi Sekarang</button>
+                </div>
+            </section>
+        </div>
+
+        <div id="makanan" class="donation-content">
+            <section class="section">
+                <h2 class="section-title">Bantuan Makanan</h2>
+                <p class="section-subtitle">Bantu atasi ketahanan pangan dan gizi masyarakat pedalaman</p>
+
+                <!-- Project Card -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=400&h=200&fit=crop" alt="Bantuan Makanan" class="project-image">
+                    <div class="project-info">
+                        <div class="project-category">🍚 Pangan</div>
+                        <h3 class="project-title">Program Makan Siang untuk Anak Sekolah</h3>
+                        <p class="project-description">Program pemberian makan siang bergizi untuk 200 anak sekolah di 4 desa terpencil untuk meningkatkan konsentrasi belajar dan kesehatan anak.</p>
+
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span>Terkumpul</span>
+                                <span>Target: Rp 75.000.000</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%"></div>
+                            </div>
+                            <div class="progress-info">
+                                <span>Rp 60.000.000</span>
+                                <span>80% dari target</span>
+                            </div>
+                        </div>
+
+                        <button class="donation-btn" onclick="openDonationModal('Program Makan Siang untuk Anak Sekolah', '🍚 Makanan')">🎯 Donasi</button>
+                    </div>
+                </div>
+
+                <div class="info-cards">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=400&h=200&fit=crop" alt="Ketahanan Pangan" class="project-image">
+                        <div class="project-info">
+                            <div class="project-category">🍚 Pangan</div>
+                            <h3 class="project-title">Program Ketahanan Pangan</h3>
+                            <p class="project-description">Ketahanan pangan sering terganggu oleh cuaca ekstrem dan keterbatasan lahan pertanian.</p>
+
+                            <div class="progress-container">
+                                <div class="progress-info">
+                                    <span>Terkumpul</span>
+                                    <span>Target: Rp 90.000.000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 55%"></div>
+                                </div>
+                                <div class="progress-info">
+                                    <span>Rp 49.500.000</span>
+                                    <span>55% dari target</span>
+                                </div>
+                            </div>
+
+                            <button class="donation-btn" onclick="openDonationModal('Program Ketahanan Pangan', '🍚 Makanan')">🎯 Donasi</button>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&h=200&fit=crop" alt="Gizi Anak" class="project-image">
+                        <div class="project-info">
+                            <div class="project-category">🍚 Pangan</div>
+                            <h3 class="project-title">Program Gizi untuk Anak</h3>
+                            <p class="project-description">Banyak anak mengalami malnutrisi karena kurangnya akses ke makanan bergizi.</p>
+
+                            <div class="progress-container">
+                                <div class="progress-info">
+                                    <span>Terkumpul</span>
+                                    <span>Target: Rp 65.000.000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 70%"></div>
+                                </div>
+                                <div class="progress-info">
+                                    <span>Rp 45.500.000</span>
+                                    <span>70% dari target</span>
+                                </div>
+                            </div>
+
+                            <button class="donation-btn" onclick="openDonationModal('Program Gizi untuk Anak', '🍚 Makanan')">🎯 Donasi</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="donation-form">
+                    <h3 style="text-align: center; margin-bottom: 20px; color: #4285f4;">Pilih Jumlah Donasi</h3>
+                    <div class="amount-options">
+                        <button class="amount-btn" onclick="selectAmount(this, 100000)">Rp 100rb</button>
+                        <button class="amount-btn" onclick="selectAmount(this, 250000)">Rp 250rb</button>
+                        <button class="amount-btn" onclick="selectAmount(this, 500000)">Rp 500rb</button>
+                    </div>
+                    <input type="number" class="custom-amount" placeholder="Atau masukkan jumlah custom" id="customAmountMakanan">
+                    <button class="donation-btn" style="width: 100%; margin-top: 20px;" onclick="processAuthenticatedDonation('makanan', getSelectedAmount(), 'Donasi kategori makanan')">Donasi Sekarang</button>
+                </div>
+            </section>
+        </div>
+
+        <div id="pendidikan" class="donation-content">
+            <section class="section">
+                <h2 class="section-title">Pendidikan</h2>
+                <p class="section-subtitle">Dukung pendidikan anak-anak di pedalaman Indonesia</p>
+
+                <!-- Project Card -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&h=200&fit=crop" alt="Pendidikan" class="project-image">
+                    <div class="project-info">
+                        <div class="project-category">📚 Pendidikan</div>
+                        <h3 class="project-title">Renovasi Sekolah Dasar Terpencil</h3>
+                        <p class="project-description">Renovasi 3 ruang kelas, perpustakaan, dan fasilitas sanitasi untuk sekolah dasar yang menampung 150 anak di daerah terpencil.</p>
+
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span>Terkumpul</span>
+                                <span>Target: Rp 300.000.000</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 33%"></div>
+                            </div>
+                            <div class="progress-info">
+                                <span>Rp 100.000.000</span>
+                                <span>33% dari target</span>
+                            </div>
+                        </div>
+
+                        <button class="donation-btn" onclick="openDonationModal('Renovasi Sekolah Dasar Terpencil', '📚 Pendidikan')">🎯 Donasi</button>
+                    </div>
+                </div>
+
+                <div class="info-cards">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&h=200&fit=crop" alt="Fasilitas Sekolah" class="project-image">
+                        <div class="project-info">
+                            <div class="project-category">📚 Pendidikan</div>
+                            <h3 class="project-title">Peningkatan Fasilitas Sekolah</h3>
+                            <p class="project-description">Sekolah sering kekurangan buku, alat tulis, dan fasilitas belajar yang memadai.</p>
+
+                            <div class="progress-container">
+                                <div class="progress-info">
+                                    <span>Terkumpul</span>
+                                    <span>Target: Rp 100.000.000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 40%"></div>
+                                </div>
+                                <div class="progress-info">
+                                    <span>Rp 40.000.000</span>
+                                    <span>40% dari target</span>
+                                </div>
+                            </div>
+
+                            <button class="donation-btn" onclick="openDonationModal('Peningkatan Fasilitas Sekolah', '📚 Pendidikan')">🎯 Donasi</button>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=200&fit=crop" alt="Beasiswa" class="project-image">
+                        <div class="project-info">
+                            <div class="project-category">📚 Pendidikan</div>
+                            <h3 class="project-title">Program Beasiswa Anak Terpencil</h3>
+                            <p class="project-description">Banyak anak putus sekolah karena biaya pendidikan dan jarak yang jauh.</p>
+
+                            <div class="progress-container">
+                                <div class="progress-info">
+                                    <span>Terkumpul</span>
+                                    <span>Target: Rp 150.000.000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                                <div class="progress-info">
+                                    <span>Rp 97.500.000</span>
+                                    <span>65% dari target</span>
+                                </div>
+                            </div>
+
+                            <button class="donation-btn" onclick="openDonationModal('Program Beasiswa Anak Terpencil', '📚 Pendidikan')">🎯 Donasi</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="donation-form">
+                    <h3 style="text-align: center; margin-bottom: 20px; color: #4285f4;">Pilih Jumlah Donasi</h3>
+                    <div class="amount-options">
+                        <button class="amount-btn" onclick="selectAmount(this, 100000)">Rp 100rb</button>
+                        <button class="amount-btn" onclick="selectAmount(this, 250000)">Rp 250rb</button>
+                        <button class="amount-btn" onclick="selectAmount(this, 500000)">Rp 500rb</button>
+                    </div>
+                    <input type="number" class="custom-amount" placeholder="Atau masukkan jumlah custom" id="customAmountPendidikan">
+                    <button class="donation-btn" style="width: 100%; margin-top: 20px;" onclick="processAuthenticatedDonation('pendidikan', getSelectedAmount(), 'Donasi kategori pendidikan')">Donasi Sekarang</button>
+                </div>
+            </section>
+        </div>
+
+        <div id="ekonomi" class="donation-content">
+            <section class="section">
+                <h2 class="section-title">Bantuan Ekonomi</h2>
+                <p class="section-subtitle">Bantu masyarakat pedalaman kembangkan usaha kreatif</p>
+
+                <!-- Project Card -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1556742400-b5ac6305f1ac?w=400&h=200&fit=crop" alt="Bantuan Ekonomi" class="project-image">
+                    <div class="project-info">
+                        <div class="project-category">💼 Ekonomi</div>
+                        <h3 class="project-title">Pelatihan Kerajinan Tangan dan UMKM</h3>
+                        <p class="project-description">Program pelatihan kerajinan tangan dan UMKM untuk ibu-ibu di pedalaman agar memiliki keterampilan dan penghasilan tambahan.</p>
+
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span>Terkumpul</span>
+                                <span>Target: Rp 120.000.000</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 42%"></div>
+                            </div>
+                            <div class="progress-info">
+                                <span>Rp 50.000.000</span>
+                                <span>42% dari target</span>
+                            </div>
+                        </div>
+
+                        <button class="donation-btn" onclick="openDonationModal('Pelatihan Kerajinan Tangan dan UMKM', '💼 Ekonomi')">🎯 Donasi</button>
+                    </div>
+                </div>
+
+                <div class="info-cards">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1556742400-b5ac6305f1ac?w=400&h=200&fit=crop" alt="Modal Usaha" class="project-image">
+                        <div class="project-info">
+                            <div class="project-category">💼 Ekonomi</div>
+                            <h3 class="project-title">Program Modal Usaha Mikro</h3>
+                            <p class="project-description">Bantuan modal usaha mikro untuk masyarakat pedalaman yang ingin memulai atau mengembangkan usaha.</p>
+
+                            <div class="progress-container">
+                                <div class="progress-info">
+                                    <span>Terkumpul</span>
+                                    <span>Target: Rp 80.000.000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 58%"></div>
+                                </div>
+                                <div class="progress-info">
+                                    <span>Rp 46.500.000</span>
+                                    <span>58% dari target</span>
+                                </div>
+                            </div>
+
+                            <button class="donation-btn" onclick="openDonationModal('Program Modal Usaha Mikro', '💼 Ekonomi')">🎯 Donasi</button>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&h=200&fit=crop" alt="Digital Marketing" class="project-image">
+                        <div class="project-info">
+                            <div class="project-category">💼 Ekonomi</div>
+                            <h3 class="project-title">Pelatihan Digital Marketing</h3>
+                            <p class="project-description">Pelatihan digital marketing untuk membantu masyarakat pemasaran produk kerajinan secara online.</p>
+
+                            <div class="progress-container">
+                                <div class="progress-info">
+                                    <span>Terkumpul</span>
+                                    <span>Target: Rp 50.000.000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 72%"></div>
+                                </div>
+                                <div class="progress-info">
+                                    <span>Rp 36.000.000</span>
+                                    <span>72% dari target</span>
+                                </div>
+                            </div>
+
+                            <button class="donation-btn" onclick="openDonationModal('Pelatihan Digital Marketing', '💼 Ekonomi')">🎯 Donasi</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="donation-form">
+                    <h3 style="text-align: center; margin-bottom: 20px; color: #4285f4;">Pilih Jumlah Donasi</h3>
+                    <div class="amount-options">
+                        <button class="amount-btn" onclick="selectAmount(this, 100000)">Rp 100rb</button>
+                        <button class="amount-btn" onclick="selectAmount(this, 250000)">Rp 250rb</button>
+                        <button class="amount-btn" onclick="selectAmount(this, 500000)">Rp 500rb</button>
+                    </div>
+                    <input type="number" class="custom-amount" placeholder="Atau masukkan jumlah custom" id="customAmountEkonomi">
+                    <button class="donation-btn" style="width: 100%; margin-top: 20px;" onclick="processAuthenticatedDonation('ekonomi', getSelectedAmount(), 'Donasi kategori ekonomi')">Donasi Sekarang</button>
+                </div>
+            </section>
+        </div>
+
+        <div id="bencana" class="donation-content">
+            <section class="section">
+                <h2 class="section-title">Bantuan Bencana Alam</h2>
+                <p class="section-subtitle">Respons cepat untuk korban bencana alam di seluruh Indonesia</p>
+
+                <!-- Project Card -->
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=400&h=200&fit=crop" alt="Bencana Alam" class="project-image">
+                    <div class="project-info">
+                        <div class="project-category">🚨 Darurat</div>
+                        <h3 class="project-title">Rehabilitasi Pasca Banjir Bandang</h3>
+                        <p class="project-description">Program rehabilitasi untuk korban banjir bandang meliputi perbaikan rumah, fasilitas umum, dan bantuan kebutuhan hidup.</p>
+
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span>Terkumpul</span>
+                                <span>Target: Rp 250.000.000</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 68%"></div>
+                            </div>
+                            <div class="progress-info">
+                                <span>Rp 170.000.000</span>
+                                <span>68% dari target</span>
+                            </div>
+                        </div>
+
+                        <button class="donation-btn" onclick="openDonationModal('Rehabilitasi Pasca Banjir Bandang', '🚨 Bencana')">🎯 Donasi</button>
+                    </div>
+                </div>
+
+                <div class="info-cards">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=400&h=200&fit=crop" alt="Tanggap Darurat" class="project-image">
+                        <div class="project-info">
+                            <div class="project-category">🚨 Darurat</div>
+                            <h3 class="project-title">Program Tanggap Darurat Bencana</h3>
+                            <p class="project-description">Program tanggap darurat untuk memberikan bantuan cepat kepada korban bencana alam.</p>
+
+                            <div class="progress-container">
+                                <div class="progress-info">
+                                    <span>Terkumpul</span>
+                                    <span>Target: Rp 150.000.000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%"></div>
+                                </div>
+                                <div class="progress-info">
+                                    <span>Rp 127.500.000</span>
+                                    <span>85% dari target</span>
+                                </div>
+                            </div>
+
+                            <button class="donation-btn" onclick="openDonationModal('Program Tanggap Darurat Bencana', '🚨 Bencana')">🎯 Donasi</button>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1594736797933-d0401ba2f9ea?w=400&h=200&fit=crop" alt="Rehabilitasi" class="project-image">
+                        <div class="project-info">
+                            <div class="project-category">🚨 Darurat</div>
+                            <h3 class="project-title">Rehabilitasi Pascabencana</h3>
+                            <p class="project-description">Program rehabilitasi jangka panjang untuk membangun kembali kehidupan korban bencana.</p>
+
+                            <div class="progress-container">
+                                <div class="progress-info">
+                                    <span>Terkumpul</span>
+                                    <span>Target: Rp 180.000.000</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 45%"></div>
+                                </div>
+                                <div class="progress-info">
+                                    <span>Rp 81.000.000</span>
+                                    <span>45% dari target</span>
+                                </div>
+                            </div>
+
+                            <button class="donation-btn" onclick="openDonationModal('Rehabilitasi Pascabencana', '🚨 Bencana')">🎯 Donasi</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="donation-form">
+                    <h3 style="text-align: center; margin-bottom: 20px; color: #4285f4;">Pilih Jumlah Donasi</h3>
+                    <div class="amount-options">
+                        <button class="amount-btn" onclick="selectAmount(this, 100000)">Rp 100rb</button>
+                        <button class="amount-btn" onclick="selectAmount(this, 250000)">Rp 250rb</button>
+                        <button class="amount-btn" onclick="selectAmount(this, 500000)">Rp 500rb</button>
+                    </div>
+                    <input type="number" class="custom-amount" placeholder="Atau masukkan jumlah custom" id="customAmountBencana">
+                    <button class="donation-btn" style="width: 100%; margin-top: 20px;" onclick="processAuthenticatedDonation('bencana', getSelectedAmount(), 'Donasi kategori bencana')">Donasi Sekarang</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="navbar fixed-bottom navbar-light bg-light border-top">
+        <div class="container-fluid">
+            <div class="navbar-nav w-100 justify-content-around">
+                <a class="nav-link text-center px-0" onclick="window.location.href='index.html'; scrollToTop();">
+                    <div class="nav-icon mb-1 fs-4">🏠</div>
+                    <div class="nav-label small fw-medium">Beranda</div>
+                </a>
+                <a class="nav-link text-center active px-0" onclick="window.location.href='donation-detail.html'">
+                    <div class="nav-icon mb-1 fs-4">❤️</div>
+                    <div class="nav-label small fw-medium">Donasi</div>
+                </a>
+                <a class="nav-link text-center px-0" onclick="window.location.href='products-detail.html'">
+                    <div class="nav-icon mb-1 fs-4">🛍️</div>
+                    <div class="nav-label small fw-medium">Produk</div>
+                </a>
+                <a class="nav-link text-center px-0" onclick="window.location.href='geo-info.html'">
+                    <div class="nav-icon mb-1 fs-4">ℹ️</div>
+                    <div class="nav-label small fw-medium">Info</div>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <script src="authentication.js"></script>
+    <script src="script.js"></script>
+    <script src="script-animations.js"></script>
+    <script src="cart.js"></script>
+    <script src="script-donation-modal.js"></script>
+
+    <script>
+        let currentDonationCategory = 'pembangunan';
+        let donations = [];
+
+        // Function to get selected donation amount from form
+        function getSelectedAmount() {
+            // Find the active donation content section
+            const activeContent = document.querySelector('.donation-content.active');
+            if (!activeContent) return 0;
+
+            // Check for custom amount input
+            const customAmount = activeContent.querySelector('.custom-amount');
+            if (customAmount && customAmount.value) {
+                const amount = parseInt(customAmount.value) || 0;
+                if (amount > 0) return amount;
+            }
+
+            // Check for selected amount button
+            const selectedBtn = activeContent.querySelector('.amount-btn.selected');
+            if (selectedBtn) {
+                const onclick = selectedBtn.getAttribute('onclick');
+                const amountMatch = onclick.match(/selectAmount\(this,\s*(\d+)\)/);
+                if (amountMatch) {
+                    return parseInt(amountMatch[1]) || 0;
+                }
+            }
+
+            return 0;
+        }
+
+        async function loadDonations() {
+            try {
+                const response = await fetch('server_side/read_donations.php');
+                const data = await response.json();
+                if (data.success) {
+                    donations = data.data;
+                    renderDonations();
+                } else {
+                    console.error('Failed to load donations:', data.message);
+                    showToast('Gagal memuat donasi');
+                }
+            } catch (error) {
+                console.error('Error loading donations:', error);
+                showToast('Error memuat donasi');
+            }
+        }
+
+        function renderDonations() {
+            // Hide all donation content sections
+            document.querySelectorAll('.donation-content').forEach(section => {
+                section.innerHTML = '';
+            });
+
+            // Filter donations by current category
+            const filteredDonations = donations.filter(d => d.category === currentDonationCategory);
+
+            const container = document.getElementById(currentDonationCategory);
+            if (!container) return;
+
+            if (filteredDonations.length === 0) {
+                container.innerHTML = '<p style="text-align:center; padding:20px;">Tidak ada donasi ditemukan untuk kategori ini.</p>';
+                return;
+            }
+
+            filteredDonations.forEach(donation => {
+                const donationHTML = `
+                    <section class="section">
+                        <div class="project-card">
+                            <img src="${donation.image}" alt="${donation.title}" class="project-image">
+                            <div class="project-info">
+                                <div class="project-category">${donation.category}</div>
+                                <h3 class="project-title">${donation.title}</h3>
+                                <p class="project-description">${donation.description}</p>
+
+                                <div class="progress-container">
+                                    <div class="progress-info">
+                                        <span>Terkumpul</span>
+                                        <span>Target: Rp ${Number(donation.target_amount).toLocaleString()}</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: ${Math.min(100, (donation.current_amount / donation.target_amount) * 100)}%"></div>
+                                    </div>
+                                    <div class="progress-info">
+                                        <span>Rp ${Number(donation.current_amount).toLocaleString()}</span>
+                                        <span>${Math.min(100, (donation.current_amount / donation.target_amount) * 100).toFixed(0)}% dari target</span>
+                                    </div>
+                                </div>
+
+                                <button class="donation-btn" onclick="openDonationModal('${donation.title}', '${donation.category}')">🎯 Donasi</button>
+                            </div>
+                        </div>
+                    </section>
+                `;
+                container.innerHTML += donationHTML;
+            });
+        }
+
+        function showDonationTab(category) {
+            currentDonationCategory = category;
+            document.querySelectorAll('.donation-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            const activeTab = Array.from(document.querySelectorAll('.donation-tab')).find(tab => tab.textContent.toLowerCase().includes(category));
+            if (activeTab) activeTab.classList.add('active');
+
+            document.querySelectorAll('.donation-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            const activeContent = document.getElementById(category);
+            if (activeContent) activeContent.classList.add('active');
+
+            renderDonations();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDonations();
+
+            // Add event listeners for donation invoice modal
+            const closeBtn = document.querySelector('.close-donation-invoice');
+            const closeInvoiceBtn = document.querySelector('.close-invoice-btn');
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeDonationInvoiceModal);
+            }
+
+            if (closeInvoiceBtn) {
+                closeInvoiceBtn.addEventListener('click', closeDonationInvoiceModal);
+            }
+
+            // Close modal when clicking outside
+            const invoiceModal = document.getElementById('donationInvoiceModal');
+            if (invoiceModal) {
+                invoiceModal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeDonationInvoiceModal();
+                    }
+                });
+            }
+        });
+
+        // Function to close donation invoice modal
+        function closeDonationInvoiceModal() {
+            const modal = document.getElementById('donationInvoiceModal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

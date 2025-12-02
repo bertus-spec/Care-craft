@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - CARE CRAFT</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cart.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        /* Additional styles for improved login UI */
+        .login-section {
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 24px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .login-form {
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #4285f4;
+        }
+
+        .password-toggle {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: #666;
+            padding: 4px;
+        }
+
+        .toggle-password:hover {
+            color: #4285f4;
+        }
+
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, #4285f4, #5aa3f0);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(66, 133, 244, 0.4);
+        }
+
+        .btn-login:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .login-links {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .login-links a {
+            color: #4285f4;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 8px;
+        }
+
+        .login-links a:hover {
+            text-decoration: underline;
+        }
+
+        .guest-actions {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .guest-actions h3 {
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .guest-actions p {
+            color: #888;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .btn-guest-login {
+            background: #4285f4;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-guest-login:hover {
+            background: #3367d6;
+            transform: translateY(-1px);
+        }
+
+        .profile-content {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        .profile-content.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4285f4, #5aa3f0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            margin: 0 auto 16px auto;
+        }
+
+        .user-info {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .user-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .user-email {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            border: 1px solid #fcc;
+        }
+
+        .success-message {
+            background: #efe;
+            color: #363;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            border: 1px solid #cfc;
+        }
+
+        @media (max-width: 480px) {
+            .login-section {
+                margin: 10px;
+                padding: 20px;
+            }
+
+            .user-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+
+            .user-name {
+                font-size: 20px;
+            }
+
+            .profile-content .section:nth-of-type(2) > div {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+                margin: 20px 0;
+                padding: 0 10px;
+            }
+
+            .profile-content .section:nth-of-type(2) > div > div {
+                padding: 16px !important;
+            }
+
+            .profile-content .section:nth-of-type(2) > div > div > div:first-child {
+                font-size: 18px !important;
+            }
+
+            .profile-content .section:nth-of-type(2) > div > div > div:last-child {
+                font-size: 10px !important;
+            }
+        }
+
+        /* Balance Card Mobile Responsiveness */
+        @media (max-width: 480px) {
+            .balance-card {
+                margin: 0 10px;
+                padding: 20px;
+            }
+
+            .balance-card div[style*="font-size: 28px"] {
+                font-size: 24px !important;
+            }
+
+            .balance-card button[title="Top Up Saldo"] {
+                width: 28px !important;
+                height: 28px !important;
+                font-size: 16px !important;
+                top: 12px !important;
+                right: 12px !important;
+            }
+
+            .btn-topup-prominent {
+                padding: 10px 20px !important;
+                font-size: 14px !important;
+            }
+
+            /* Adjust stats grid for mobile - now third section */
+            .profile-content .section:nth-of-type(3) > div {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+            }
+        }
+
+        /* Topup Modal Styles */
+        .topup-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 4000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .topup-modal.show {
+            display: flex;
+        }
+
+        .topup-modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            margin: 20px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .topup-modal-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .topup-modal-header h2 {
+            color: #26de81;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0 0 8px 0;
+        }
+
+        .topup-modal-header p {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .topup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .topup-amount-input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            transition: border-color 0.3s ease;
+        }
+
+        .topup-amount-input:focus {
+            outline: none;
+            border-color: #26de81;
+        }
+
+        .topup-presets {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .topup-preset {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            background: white;
+            color: #4285f4;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .topup-preset:hover {
+            border-color: #4285f4;
+            background: #f8f9ff;
+        }
+
+        .topup-preset.active {
+            border-color: #26de81;
+            background: #f0fff4;
+            color: #26de81;
+        }
+
+        .topup-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn-topup {
+            flex: 1;
+            background: linear-gradient(135deg, #26de81, #20bf6b);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-topup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(38, 222, 129, 0.4);
+        }
+
+        .btn-topup:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background: #f8f9fa;
+            color: #666;
+            border: 2px solid #e0e0e0;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <div class="header-content">
+            <button class="back-btn" onclick="history.back()" style="background: rgba(255,255,255,0.2); border: none; border-radius: 50%; width: 32px; height: 32px; color: white; font-size: 16px; cursor: pointer; margin-right: 12px;">←</button>
+            <div class="logo">CARE CRAFT</div>
+            <div class="header-actions">
+                <button class="cart-btn" onclick="toggleCart()">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="profile-btn" onclick="goToProfile()" id="profileBtn">👤</button>
+            </div>
+        </div>
+    </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+            <div id="successMessage" class="success-message" style="display: none;"></div>
+
+            <!-- Login Section (Shows when not logged in) -->
+            <div id="loginSection" class="login-section">
+    <h2 class="section-title" style="text-align: center; margin-bottom: 24px; font-weight: 800; color: #4285f4;">Demo Login</h2>
+                
+                <form id="loginForm" class="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" class="form-input" placeholder="contoh@email.com" required>
+                    </div>
+                    <div class="form-group password-toggle">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()">👁</button>
+                    </div>
+                    <button type="submit" class="btn-login" id="loginBtn">
+                        <span id="loginBtnText">Masuk</span>
+                    </button>
+                </form>
+                
+                <div class="login-links">
+                    <a href="#" onclick="showForgotPassword()">Lupa Password?</a> |
+                    <a href="#" onclick="showRegister()">Daftar Akun Baru</a>
+                </div>
+                
+                <div class="guest-actions">
+                    <h3>Atau gunakan akun demo</h3>
+                    <p>Coba fitur aplikasi tanpa perlu registrasi</p>
+                    <button class="btn-guest-login" onclick="loginAsGuest()">Masuk sebagai Demo User</button>
+                </div>
+            </div>
+
+        <!-- Profile Content (Shows when logged in) -->
+        <div id="profileContent" class="profile-content" style="display: none;">
+            <!-- User Profile Section -->
+            <section class="hero-section" style="background: linear-gradient(135deg, #4285f4, #5aa3f0); color: white; border-radius: 0 0 24px 24px;">
+                <div class="hero-content">
+                    <div class="user-avatar" id="userAvatar">👤</div>
+                    <div class="user-info">
+                        <div class="user-name" id="profileUserName">Demo User</div>
+                        <div class="user-email" id="profileUserEmail">demo@carecraft.id</div>
+                        <div style="display: flex; gap: 8px; justify-content: center; margin-top: 12px;">
+                            <span style="background: rgba(255,255,255,0.2); color: white; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;">✓ Verified Donor</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prominent Balance Card -->
+            <section class="section" style="padding: 20px 0; margin: 20px 16px;">
+                <div class="balance-card show" style="background: linear-gradient(135deg, #4285f4, #5aa3f0); color: white; border-radius: 24px; padding: 24px; text-align: center; box-shadow: 0 8px 32px rgba(66, 133, 244, 0.3); max-width: 100%; margin: 0 auto; position: relative;">
+                    <div style="font-size: 14px; font-weight: 600; margin-bottom: 8px; opacity: 0.9;">Saldo Anda</div>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px;">
+                        <div style="font-size: 32px;">💰</div>
+                        <div style="text-align: left;">
+                            <div style="font-size: 28px; font-weight: 900;" id="prominentBalance">Rp 0</div>
+                        </div>
+                    </div>
+                    <button onclick="showTopupModal()" style="position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.2); border: none; border-radius: 50%; width: 32px; height: 32px; color: white; font-size: 18px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;" title="Top Up Saldo">+</button>
+                    <button class="btn-topup-prominent" onclick="showTopupModal()" style="background: rgba(255,255,255,0.2); color: white; border: 2px solid rgba(255,255,255,0.3); padding: 12px 24px; border-radius: 20px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; margin-top: 12px; width: 100%;">Top Up</button>
+                </div>
+            </section>
+
+            <!-- Statistics Cards (without duplicate balance) -->
+            <section class="section">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0;">
+                    <div style="background: linear-gradient(135deg, #4285f4, #5aa3f0); color: white; padding: 20px; border-radius: 16px; text-align: center;">
+                        <div style="font-size: 24px; font-weight: 900;" id="totalDonation">Rp 1.250.000</div>
+                        <div style="font-size: 12px; opacity: 0.9;">TOTAL DONASI</div>
+                    </div>
+                    <div style="background: white; color: #4285f4; padding: 20px; border-radius: 16px; text-align: center; border: 2px solid #e6e6e6;">
+                        <div style="font-size: 24px; font-weight: 900;" id="totalCampaigns">12</div>
+                        <div style="font-size: 12px; opacity: 0.9;">KAMPANYE</div>
+                    </div>
+                    <div style="background: white; color: #4285f4; padding: 20px; border-radius: 16px; text-align: center; border: 2px solid #e6e6e6;">
+                        <div style="font-size: 24px; font-weight: 900;" id="totalProducts">5</div>
+                        <div style="font-size: 12px; opacity: 0.9;">PRODUK</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Menu Options -->
+            <section class="section">
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div style="background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #ff6b6b; cursor: pointer;" onclick="showDonations()">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 40px; height: 40px; border-radius: 12px; background: #ffeaa7; display: flex; align-items: center; justify-content: center;">❤️</div>
+                            <div>
+                                <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #333;">Donasi Saya</h3>
+                                <p style="margin: 4px 0 0 0; font-size: 12px; color: #666;">Lihat riwayat donasi Anda</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #a55eea; cursor: pointer;" onclick="showProducts()">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 40px; height: 40px; border-radius: 12px; background: #e8d5ff; display: flex; align-items: center; justify-content: center;">🛍️</div>
+                            <div>
+                                <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #333;">Produk Saya</h3>
+                                <p style="margin: 4px 0 0 0; font-size: 12px; color: #666;">Lihat pembelian produk Anda</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #ff9500; cursor: pointer;" onclick="showReports()">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 40px; height: 40px; border-radius: 12px; background: #fff3cd; display: flex; align-items: center; justify-content: center;">📊</div>
+                            <div>
+                                <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #333;">Laporan Transparansi & Saldo</h3>
+                                <p style="margin: 4px 0 0 0; font-size: 12px; color: #666;">Lihat laporan donasi, dampak & saldo</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #a55eea; cursor: pointer;" onclick="showAddresses()">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 40px; height: 40px; border-radius: 12px; background: #e8d5ff; display: flex; align-items: center; justify-content: center;">📍</div>
+                            <div>
+                                <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #333;">Alamat Pengiriman</h3>
+                                <p style="margin: 4px 0 0 0; font-size: 12px; color: #666;">Kelola alamat pengiriman Anda</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); border-left: 4px solid #26de81; cursor: pointer;" onclick="showSettings()">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 40px; height: 40px; border-radius: 12px; background: #d4edda; display: flex; align-items: center; justify-content: center;">⚙️</div>
+                            <div>
+                                <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #333;">Pengaturan</h3>
+                                <p style="margin: 4px 0 0 0; font-size: 12px; color: #666;">Kelola akun dan preferensi</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Address Section -->
+            <section class="section" id="addressSection" style="display: none;">
+                <h2 class="section-title">Alamat Pengiriman</h2>
+                <div id="addressList" class="row g-3">
+                    <!-- Address cards will be inserted here -->
+                </div>
+                <button class="btn btn-primary mt-3" onclick="showAddAddressModal()" style="width: 100%; background: linear-gradient(135deg, #4285f4, #5aa3f0); border: none; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 700;">+ Tambah Alamat Baru</button>
+            </section>
+
+            <!-- Transaction History -->
+            <section class="section" id="transactionHistory" style="display: none;">
+                <h2 class="section-title">Riwayat Donasi</h2>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div style="background: white; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); border-left: 4px solid #4285f4;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 40px; height: 40px; border-radius: 12px; background: #e6f3ff; display: flex; align-items: center; justify-content: center;">📚</div>
+                                <div>
+                                    <h4 style="margin: 0; font-size: 14px; font-weight: 700; color: #333;">Buku Sekolah untuk Anak Pedalaman</h4>
+                                    <p style="margin: 4px 0 0 0; font-size: 12px; color: #666;">15 Januari 2024</p>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 14px; font-weight: 700; color: #4285f4;">Rp 150.000</div>
+                                <span style="background: #d4edda; color: #155724; padding: 2px 8px; border-radius: 8px; font-size: 10px; font-weight: 600;">SELESAI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: white; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); border-left: 4px solid #4285f4;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 40px; height: 40px; border-radius: 12px; background: #e6f3ff; display: flex; align-items: center; justify-content: center;">💧</div>
+                                <div>
+                                    <h4 style="margin: 0; font-size: 14px; font-weight: 700; color: #333;">Inisiatif Air Bersih</h4>
+                                    <p style="margin: 4px 0 0 0; font-size: 12px; color: #666;">10 Januari 2024</p>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 14px; font-weight: 700; color: #4285f4;">Rp 200.000</div>
+                                <span style="background: #d4edda; color: #155724; padding: 2px 8px; border-radius: 8px; font-size: 10px; font-weight: 600;">SELESAI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: white; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); border-left: 4px solid #ff6b6b;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 40px; height: 40px; border-radius: 12px; background: #ffe6e6; display: flex; align-items: center; justify-content: center;">🚨</div>
+                                <div>
+                                    <h4 style="margin: 0; font-size: 14px; font-weight: 700; color: #333;">Dana Bantuan Darurat</h4>
+                                    <p style="margin: 4px 0 0 0; font-size: 12px; color: #666;">5 Januari 2024</p>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 14px; font-weight: 700; color: #4285f4;">Rp 25.000</div>
+                                <span style="background: #d4edda; color: #155724; padding: 2px 8px; border-radius: 8px; font-size: 10px; font-weight: 600;">SELESAI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products History -->
+            <section class="section" id="productsHistory" style="display: none;">
+                <h2 class="section-title">Riwayat Pembelian</h2>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div style="background: white; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); border-left: 4px solid #a55eea;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 40px; height: 40px; border-radius: 12px; background: #e8d5ff; display: flex; align-items: center; justify-content: center;">🧺</div>
+                                <div>
+                                    <h4 style="margin: 0; font-size: 14px; font-weight: 700; color: #333;">Tas Anyaman Rotan</h4>
+                                    <p style="margin: 4px 0 0 0; font-size: 12px; color: #666;">20 Desember 2023</p>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 14px; font-weight: 700; color: #4285f4;">Rp 125.000</div>
+                                <span style="background: #d4edda; color: #155724; padding: 2px 8px; border-radius: 8px; font-size: 10px; font-weight: 600;">DIKIRIM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: white; border-radius: 16px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); border-left: 4px solid #a55eea;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 40px; height: 40px; border-radius: 12px; background: #e8d5ff; display: flex; align-items: center; justify-content: center;">🍯</div>
+                                <div>
+                                    <h4 style="margin: 0; font-size: 14px; font-weight: 700; color: #333;">Madu Hutan Murni</h4>
+                                    <p style="margin: 4px 0 0 0; font-size: 12px; color: #666;">15 Desember 2023</p>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 14px; font-weight: 700; color: #4285f4;">Rp 75.000</div>
+                                <span style="background: #d4edda; color: #155724; padding: 2px 8px; border-radius: 8px; font-size: 10px; font-weight: 600;">DIKIRIM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="section" id="settingsSection" style="display: none;">
+                <h2 class="section-title">Pengaturan Akun</h2>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div style="background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                        <h3 style="margin: 0 0 16px 0; font-size: 18px; font-weight: 700; color: #333;">Informasi Pribadi</h3>
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <div>
+                                <label style="display: block; font-size: 14px; font-weight: 600; color: #666; margin-bottom: 4px;">Nama Lengkap</label>
+                                <input type="text" id="settingsName" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 16px;" readonly>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 14px; font-weight: 600; color: #666; margin-bottom: 4px;">Email</label>
+                                <input type="email" id="settingsEmail" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 16px;" readonly>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 14px; font-weight: 600; color: #666; margin-bottom: 4px;">Nomor Telepon</label>
+                                <input type="tel" id="settingsPhone" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 16px;" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                        <h3 style="margin: 0 0 16px 0; font-size: 18px; font-weight: 700; color: #333;">Preferensi</h3>
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+                                <input type="checkbox" checked style="width: 20px; height: 20px;">
+                                <span style="font-size: 14px; color: #333;">Terima notifikasi donasi</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+                                <input type="checkbox" checked style="width: 20px; height: 20px;">
+                                <span style="font-size: 14px; color: #333;">Terima notifikasi produk baru</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
+                                <input type="checkbox" style="width: 20px; height: 20px;">
+                                <span style="font-size: 14px; color: #333;">Mode gelap</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button style="background: #ff4757; color: white; border: none; padding: 16px; border-radius: 16px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 20px;" onclick="logout()">Keluar dari Akun</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Topup Modal -->
+    <div id="topupModal" class="topup-modal">
+        <div class="topup-modal-content">
+            <div class="topup-modal-header">
+                <h2>Top Up Saldo</h2>
+                <p>Tambah saldo untuk donasi dan pembelian produk</p>
+            </div>
+
+            <form class="topup-form" onsubmit="handleTopup(event)">
+                <input type="number" id="topupAmount" class="topup-amount-input" placeholder="Masukkan jumlah (Rp)" min="10000" step="10000" required>
+
+                <div class="topup-presets">
+                    <div class="topup-preset" onclick="selectPreset(50000)">Rp 50.000</div>
+                    <div class="topup-preset" onclick="selectPreset(100000)">Rp 100.000</div>
+                    <div class="topup-preset" onclick="selectPreset(250000)">Rp 250.000</div>
+                </div>
+
+                <div class="topup-actions">
+                    <button type="button" class="btn-cancel" onclick="hideTopupModal()">Batal</button>
+                    <button type="submit" class="btn-topup" id="topupBtn">Top Up</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registrationModal" class="topup-modal">
+        <div class="topup-modal-content" style="max-width: 450px;">
+            <div class="topup-modal-header">
+                <h2>Daftar Akun Baru</h2>
+                <p>Buat akun untuk mulai berdonasi dan berbelanja</p>
+            </div>
+
+            <form class="topup-form" onsubmit="handleRegistration(event)">
+                <div class="mb-3">
+                    <label class="form-label" style="font-weight: 600; color: #333;">Nama Lengkap</label>
+                    <input type="text" id="regName" class="form-input" placeholder="Masukkan nama lengkap" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" style="font-weight: 600; color: #333;">Email</label>
+                    <input type="email" id="regEmail" class="form-input" placeholder="contoh@email.com" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" style="font-weight: 600; color: #333;">Nomor Telepon</label>
+                    <input type="tel" id="regPhone" class="form-input" placeholder="081234567890" required>
+                </div>
+                <div class="mb-3 password-toggle">
+                    <label class="form-label" style="font-weight: 600; color: #333;">Password</label>
+                    <input type="password" id="regPassword" class="form-input" placeholder="Minimal 6 karakter" minlength="6" required>
+                    <button type="button" class="toggle-password" onclick="toggleRegPassword()">👁</button>
+                </div>
+
+                <div class="topup-actions">
+                    <button type="button" class="btn-cancel" onclick="hideRegistrationModal()">Batal</button>
+                    <button type="submit" class="btn-topup" id="registerBtn">Daftar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="navbar fixed-bottom navbar-light bg-light border-top">
+        <div class="container-fluid">
+            <div class="navbar-nav w-100 justify-content-around">
+                <a class="nav-link text-center px-0" onclick="window.location.href='index.html'; scrollToTop();">
+                    <div class="nav-icon mb-1 fs-4">🏠</div>
+                    <div class="nav-label small fw-medium">Beranda</div>
+                </a>
+                <a class="nav-link text-center px-0" onclick="window.location.href='donation-detail.html'">
+                    <div class="nav-icon mb-1 fs-4">❤️</div>
+                    <div class="nav-label small fw-medium">Donasi</div>
+                </a>
+                <a class="nav-link text-center px-0" onclick="window.location.href='products-detail.html'">
+                    <div class="nav-icon mb-1 fs-4">🛍️</div>
+                    <div class="nav-label small fw-medium">Produk</div>
+                </a>
+                <a class="nav-link text-center active px-0" onclick="window.location.href='profile.html'">
+                    <div class="nav-icon mb-1 fs-4">👤</div>
+                    <div class="nav-label small fw-medium">Profile</div>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <script src="script.js"></script>
+    <script src="cart.js"></script>
+    <script src="authentication.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        // Handle login form submission
+        async function handleLogin(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const loginBtnText = document.getElementById('loginBtnText');
+
+            // Basic validation
+            if (!email || !password) {
+                showError('Email dan password harus diisi');
+                return;
+            }
+
+            // Show loading state
+            loginBtn.disabled = true;
+            loginBtnText.textContent = 'Masuk...';
+
+            try {
+                // Call backend login function
+                const result = await loginWithBackend(email, password);
+
+                if (result.success) {
+                    showSuccess('Login berhasil! Selamat datang kembali.');
+                    showProfileContent();
+                } else {
+                    showError(result.message || 'Login gagal. Silakan coba lagi.');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showError('Terjadi kesalahan saat login. Silakan coba lagi.');
+            } finally {
+                // Reset button state
+                loginBtn.disabled = false;
+                loginBtnText.textContent = 'Masuk';
+            }
+        }
+
+        // Initialize page - authentication.js handles initAuth on DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Ensure auth is initialized
+            if (typeof initAuth === 'function') {
+                initAuth();
+            }
+
+            // Wait for session check to complete before checking login status
+            if (typeof checkSessionOnLoad === 'function') {
+                await checkSessionOnLoad();
+            }
+
+            checkLoginStatus();
+        });
+
+        function checkLoginStatus() {
+            if (isUserLoggedIn()) {
+                showProfileContent();
+            } else {
+                showLoginSection();
+            }
+        }
+
+        function showLoginSection() {
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('profileContent').style.display = 'none';
+        }
+
+        function showProfileContent() {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('profileContent').style.display = 'block';
+            document.getElementById('profileContent').classList.add('show');
+
+            // Update profile information
+            updateProfileInfo();
+            updateBalanceDisplay();
+
+            // Fallback balance update if auth not loaded
+            const prominentBalanceEl = document.getElementById('prominentBalance');
+            if (prominentBalanceEl) {
+                const user = typeof getCurrentUser === 'function' ? getCurrentUser() : currentUser;
+                if (user && user.balance) {
+                    prominentBalanceEl.innerHTML = `Rp ${user.balance.toLocaleString()}`;
+                } else if (!prominentBalanceEl.innerHTML.includes('0')) {
+                    prominentBalanceEl.innerHTML = 'Rp 0';
+                }
+            }
+        }
+
+        function updateProfileInfo() {
+            const user = getCurrentUser();
+            if (user) {
+                // Update user info in profile
+                document.getElementById('profileUserName').textContent = user.name;
+                document.getElementById('profileUserEmail').textContent = user.email;
+                document.getElementById('userAvatar').textContent = user.name.charAt(0).toUpperCase();
+
+                // Update settings fields
+                document.getElementById('settingsName').value = user.name;
+                document.getElementById('settingsEmail').value = user.email;
+                document.getElementById('settingsPhone').value = user.phone || '+62 812-3456-7890';
+
+                // Update balance display
+                updateBalanceDisplay();
+
+                // Show default donations view
+                showDonations();
+            }
+        }
+
+        function updateBalanceDisplay() {
+            const prominentBalanceEl = document.getElementById('prominentBalance');
+            if (prominentBalanceEl) {
+                let currentBalance = 0; // Default
+                if (typeof getUserBalance === 'function') {
+                    currentBalance = getUserBalance();
+                } else {
+                    const user = currentUser || (typeof getCurrentUser === 'function' ? getCurrentUser() : null);
+                    if (user && user.balance) {
+                        currentBalance = user.balance;
+                    }
+                }
+                prominentBalanceEl.innerHTML = `Rp ${currentBalance.toLocaleString()}`;
+            }
+        }
+
+
+
+        function loginAsGuest() {
+            const demoUser = {
+                id: 'demo',
+                name: 'Demo User',
+                email: 'demo@carecraft.id',
+                phone: '+62 812-3456-7890',
+                isDemo: true
+            };
+
+            // Use authentication system if available
+            if (typeof loginUser === 'function') {
+                loginUser({...demoUser, balance: 0});
+            } else {
+                // Fallback if auth system not loaded
+                currentUser = {
+                    ...demoUser,
+                    balance: 0,
+                    loginTime: new Date().toISOString()
+                };
+                sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                sessionStorage.setItem('userName', demoUser.name);
+            }
+
+            showSuccess('Berhasil masuk sebagai Demo User');
+            showProfileContent();
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleBtn = document.querySelector('.toggle-password');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁';
+            }
+        }
+
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                errorMessage.style.display = 'none';
+            }, 3000);
+        }
+
+        function showSuccess(message) {
+            const successMessage = document.getElementById('successMessage');
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        }
+
+        function showForgotPassword() {
+            showError('Fitur lupa password akan segera tersedia. Silakan gunakan akun demo untuk sementara.');
+        }
+
+        function showRegister() {
+            showRegistrationModal();
+        }
+
+        function showDonations() {
+            hideAllSections();
+            document.getElementById('transactionHistory').style.display = 'block';
+        }
+
+        function showProducts() {
+            hideAllSections();
+            document.getElementById('productsHistory').style.display = 'block';
+        }
+
+        function showReports() {
+            window.location.href = 'report.html';
+        }
+
+        function showAddresses() {
+            hideAllSections();
+            document.getElementById('addressSection').style.display = 'block';
+            loadAddresses();
+        }
+
+        function showSettings() {
+            hideAllSections();
+            document.getElementById('settingsSection').style.display = 'block';
+        }
+
+        function hideAllSections() {
+            document.getElementById('transactionHistory').style.display = 'none';
+            document.getElementById('productsHistory').style.display = 'none';
+            document.getElementById('settingsSection').style.display = 'none';
+            document.getElementById('addressSection').style.display = 'none';
+        }
+
+        // Address Management Functions
+        function loadAddresses() {
+            const addressList = document.getElementById('addressList');
+            const user = getCurrentUser();
+
+            if (!user) {
+                addressList.innerHTML = '<div class="col-12"><p class="text-center text-muted">Silakan login untuk melihat alamat</p></div>';
+                return;
+            }
+
+            // Get addresses from localStorage or initialize empty array
+            const addresses = JSON.parse(localStorage.getItem(`addresses_${user.id}`) || '[]');
+
+            if (addresses.length === 0) {
+                addressList.innerHTML = '<div class="col-12"><p class="text-center text-muted">Belum ada alamat tersimpan</p></div>';
+                return;
+            }
+
+            addressList.innerHTML = addresses.map((address, index) => `
+                <div class="col-md-6">
+                    <div class="card address-card" style="border: 2px solid #e0e0e0; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="card-title mb-0" style="color: #4285f4; font-weight: 700;">${address.label}</h6>
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown" style="border: none; padding: 4px;">
+                                        ⋮
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#" onclick="editAddress(${index})">Edit</a></li>
+                                        <li><a class="dropdown-item text-danger" href="#" onclick="deleteAddress(${index})">Hapus</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <p class="card-text mb-1" style="font-size: 14px; color: #333;"><strong>${address.name}</strong></p>
+                            <p class="card-text mb-1" style="font-size: 14px; color: #666;">${address.phone}</p>
+                            <p class="card-text mb-0" style="font-size: 14px; color: #666;">${address.fullAddress}</p>
+                            ${address.isDefault ? '<span class="badge bg-primary mt-2">Alamat Utama</span>' : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showAddAddressModal() {
+            // Create modal HTML
+            const modalHTML = `
+                <div id="addressModal" class="topup-modal show" style="z-index: 5000;">
+                    <div class="topup-modal-content" style="max-width: 500px;">
+                        <div class="topup-modal-header">
+                            <h2>Tambah Alamat Baru</h2>
+                            <p>Masukkan detail alamat pengiriman</p>
+                        </div>
+                        <form class="topup-form" onsubmit="handleAddAddress(event)">
+                            <div class="mb-3">
+                                <label class="form-label" style="font-weight: 600; color: #333;">Label Alamat</label>
+                                <input type="text" id="addressLabel" class="form-input" placeholder="Contoh: Rumah, Kantor" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" style="font-weight: 600; color: #333;">Nama Penerima</label>
+                                <input type="text" id="addressName" class="form-input" placeholder="Nama lengkap penerima" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" style="font-weight: 600; color: #333;">Nomor Telepon</label>
+                                <input type="tel" id="addressPhone" class="form-input" placeholder="Contoh: 081234567890" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" style="font-weight: 600; color: #333;">Alamat Lengkap</label>
+                                <textarea id="addressFull" class="form-input" rows="3" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota, Kode Pos" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-check-label" style="cursor: pointer;">
+                                    <input type="checkbox" id="addressDefault" class="form-check-input me-2">
+                                    Jadikan alamat utama
+                                </label>
+                            </div>
+                            <div class="topup-actions">
+                                <button type="button" class="btn-cancel" onclick="hideAddressModal()">Batal</button>
+                                <button type="submit" class="btn-topup">Simpan Alamat</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        function hideAddressModal() {
+            const modal = document.getElementById('addressModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function handleAddAddress(event) {
+            event.preventDefault();
+
+            const user = getCurrentUser();
+            if (!user) {
+                showError('Silakan login terlebih dahulu');
+                return;
+            }
+
+            const addressData = {
+                label: document.getElementById('addressLabel').value,
+                name: document.getElementById('addressName').value,
+                phone: document.getElementById('addressPhone').value,
+                fullAddress: document.getElementById('addressFull').value,
+                isDefault: document.getElementById('addressDefault').checked,
+                id: Date.now()
+            };
+
+            // Get existing addresses
+            const addresses = JSON.parse(localStorage.getItem(`addresses_${user.id}`) || '[]');
+
+            // If this is default, remove default from others
+            if (addressData.isDefault) {
+                addresses.forEach(addr => addr.isDefault = false);
+            }
+
+            // Add new address
+            addresses.push(addressData);
+
+            // Save to localStorage
+            localStorage.setItem(`addresses_${user.id}`, JSON.stringify(addresses));
+
+            hideAddressModal();
+            showSuccess('Alamat berhasil ditambahkan');
+            loadAddresses();
+        }
+
+        function editAddress(index) {
+            const user = getCurrentUser();
+            if (!user) return;
+
+            const addresses = JSON.parse(localStorage.getItem(`addresses_${user.id}`) || '[]');
+            const address = addresses[index];
+
+            if (!address) return;
+
+            // Create edit modal with pre-filled data
+            const modalHTML = `
+                <div id="addressModal" class="topup-modal show" style="z-index: 5000;">
+                    <div class="topup-modal-content" style="max-width: 500px;">
+                        <div class="topup-modal-header">
+                            <h2>Edit Alamat</h2>
+                            <p>Perbarui detail alamat pengiriman</p>
+                        </div>
+                        <form class="topup-form" onsubmit="handleEditAddress(event, ${index})">
+                            <div class="mb-3">
+                                <label class="form-label" style="font-weight: 600; color: #333;">Label Alamat</label>
+                                <input type="text" id="addressLabel" class="form-input" value="${address.label}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" style="font-weight: 600; color: #333;">Nama Penerima</label>
+                                <input type="text" id="addressName" class="form-input" value="${address.name}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" style="font-weight: 600; color: #333;">Nomor Telepon</label>
+                                <input type="tel" id="addressPhone" class="form-input" value="${address.phone}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" style="font-weight: 600; color: #333;">Alamat Lengkap</label>
+                                <textarea id="addressFull" class="form-input" rows="3" required>${address.fullAddress}</textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-check-label" style="cursor: pointer;">
+                                    <input type="checkbox" id="addressDefault" class="form-check-input me-2" ${address.isDefault ? 'checked' : ''}>
+                                    Jadikan alamat utama
+                                </label>
+                            </div>
+                            <div class="topup-actions">
+                                <button type="button" class="btn-cancel" onclick="hideAddressModal()">Batal</button>
+                                <button type="submit" class="btn-topup">Update Alamat</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        function handleEditAddress(event, index) {
+            event.preventDefault();
+
+            const user = getCurrentUser();
+            if (!user) return;
+
+            const addresses = JSON.parse(localStorage.getItem(`addresses_${user.id}`) || '[]');
+
+            const addressData = {
+                label: document.getElementById('addressLabel').value,
+                name: document.getElementById('addressName').value,
+                phone: document.getElementById('addressPhone').value,
+                fullAddress: document.getElementById('addressFull').value,
+                isDefault: document.getElementById('addressDefault').checked,
+                id: addresses[index].id
+            };
+
+            // If this is default, remove default from others
+            if (addressData.isDefault) {
+                addresses.forEach((addr, i) => {
+                    if (i !== index) addr.isDefault = false;
+                });
+            }
+
+            // Update address
+            addresses[index] = addressData;
+
+            // Save to localStorage
+            localStorage.setItem(`addresses_${user.id}`, JSON.stringify(addresses));
+
+            hideAddressModal();
+            showSuccess('Alamat berhasil diperbarui');
+            loadAddresses();
+        }
+
+        function deleteAddress(index) {
+            if (!confirm('Apakah Anda yakin ingin menghapus alamat ini?')) return;
+
+            const user = getCurrentUser();
+            if (!user) return;
+
+            const addresses = JSON.parse(localStorage.getItem(`addresses_${user.id}`) || '[]');
+            addresses.splice(index, 1);
+
+            localStorage.setItem(`addresses_${user.id}`, JSON.stringify(addresses));
+
+            showSuccess('Alamat berhasil dihapus');
+            loadAddresses();
+        }
+
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin keluar?')) {
+                // Use the centralized logout function from authentication.js
+                if (typeof logoutUser === 'function') {
+                    logoutUser();
+                } else {
+                    // Fallback if auth system not loaded
+                    sessionStorage.removeItem('currentUser');
+                    sessionStorage.removeItem('userName');
+                    sessionStorage.removeItem('balance');
+                    currentUser = null;
+                    // Redirect to home page
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 500);
+                }
+
+                // Clear cart
+                if (typeof cart !== 'undefined') {
+                    cart = [];
+                    updateCartCount();
+                    saveCart();
+                }
+            }
+        }
+
+        // Topup Modal Functions
+        function showTopupModal() {
+            if (!currentUser) {
+                showError('Silakan login terlebih dahulu');
+                return;
+            }
+            document.getElementById('topupModal').classList.add('show');
+            document.getElementById('topupAmount').focus();
+        }
+
+        function hideTopupModal() {
+            document.getElementById('topupModal').classList.remove('show');
+            document.getElementById('topupAmount').value = '';
+            // Clear preset selection
+            document.querySelectorAll('.topup-preset').forEach(preset => {
+                preset.classList.remove('active');
+            });
+        }
+
+        function selectPreset(amount) {
+            document.getElementById('topupAmount').value = amount;
+            // Update preset selection
+            document.querySelectorAll('.topup-preset').forEach(preset => {
+                preset.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function handleTopup(event) {
+            event.preventDefault();
+
+            const amount = parseInt(document.getElementById('topupAmount').value);
+            const topupBtn = document.getElementById('topupBtn');
+
+            if (!amount || amount < 10000) {
+                showError('Minimal topup adalah Rp 10.000');
+                return;
+            }
+
+            if (amount > 10000000) {
+                showError('Maksimal topup adalah Rp 10.000.000');
+                return;
+            }
+
+            // Show loading state
+            topupBtn.disabled = true;
+            topupBtn.textContent = 'Memproses...';
+
+            // Immediate balance update for visual feedback
+            if (typeof addToBalance === 'function') {
+                addToBalance(amount);
+            } else {
+                // Fallback if auth system not loaded
+                if (currentUser) {
+                    currentUser.balance += amount;
+                    sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+                }
+            }
+            updateBalanceDisplay();
+
+            // Simulate processing delay
+            setTimeout(() => {
+                hideTopupModal();
+                const newBalance = typeof getUserBalance === 'function' ? getUserBalance() : (currentUser ? currentUser.balance : 0);
+                showSuccess(`Topup berhasil! Saldo baru: Rp ${newBalance.toLocaleString()}`);
+
+                // Reset button
+                topupBtn.disabled = false;
+                topupBtn.textContent = 'Top Up';
+            }, 2000);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('topupModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                hideTopupModal();
+            }
+        });
+
+        // Registration Modal Functions
+        function showRegistrationModal() {
+            document.getElementById('registrationModal').classList.add('show');
+        }
+
+        function hideRegistrationModal() {
+            document.getElementById('registrationModal').classList.remove('show');
+        }
+
+        async function handleRegistration(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+
+            // Basic validation
+            if (password.length < 6) {
+                showError('Password minimal 6 karakter');
+                return;
+            }
+
+            // Show loading state
+            const registerBtn = document.getElementById('registerBtn');
+            registerBtn.disabled = true;
+            registerBtn.textContent = 'Mendaftarkan...';
+
+            try {
+                // Call backend registration function
+                const result = await registerWithBackend(name, email, password, phone);
+
+                if (result.success) {
+                    hideRegistrationModal();
+                    showSuccess('Registrasi berhasil! Selamat datang di CARE CRAFT.');
+                    showProfileContent();
+                } else {
+                    showError(result.message || 'Registrasi gagal. Silakan coba lagi.');
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                showError('Terjadi kesalahan saat registrasi. Silakan coba lagi.');
+            } finally {
+                // Reset button state
+                registerBtn.disabled = false;
+                registerBtn.textContent = 'Daftar';
+            }
+        }
+
+        function toggleRegPassword() {
+            const passwordInput = document.getElementById('regPassword');
+            const toggleBtn = document.querySelector('#registrationModal .toggle-password');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁';
+            }
+        }
+
+        // Export functions for global access
+        window.checkUserLogin = function() {
+            return currentUser !== null;
+        };
+
+        window.getCurrentUser = function() {
+            return currentUser;
+        };
+
+        window.requireLogin = function(callback) {
+            if (!currentUser) {
+                showError('Silakan login terlebih dahulu untuk mengakses fitur ini');
+                return false;
+            }
+            if (callback) callback();
+            return true;
+        };
+    </script>
+</body>
+</html>

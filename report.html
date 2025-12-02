@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Transparansi - CARE CRAFT</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="report-styles.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <div class="header-content">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="logo">Laporan Transparansi</div>
+            <div class="header-actions">
+                <button class="share-btn" onclick="shareReport()">📤</button>
+                <button class="profile-btn" onclick="goToProfile()" id="profileBtn">👤</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Report Header -->
+        <section class="report-header">
+            <div class="report-title">
+                <h1>Laporan Transparansi</h1>
+                <p>Dana yang telah disalurkan untuk membantu masyarakat pedalaman Indonesia</p>
+            </div>
+            <div class="report-period">
+                <select id="periodSelect" onchange="changePeriod()">
+                    <option value="2024">Tahun 2024</option>
+                    <option value="2023">Tahun 2023</option>
+                    <option value="all">Semua Periode</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Overall Impact Summary -->
+        <section class="impact-summary">
+            <div class="summary-card">
+                <div class="summary-header">
+                    <h2>Ringkasan Dampak</h2>
+                    <span class="period-badge">2024</span>
+                </div>
+                <div class="summary-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">Rp 2.5M</div>
+                        <div class="stat-label">Total Dana Tersalurkan</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15,490</div>
+                        <div class="stat-label">Penerima Manfaat</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">91%</div>
+                        <div class="stat-label">Tingkat Kepuasan</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Breakdown -->
+        <section class="category-breakdown">
+            <h2>Alokasi Dana per Kategori</h2>
+
+            <div class="category-list">
+                <!-- Education -->
+                <div class="category-item">
+                    <div class="category-header">
+                        <div class="category-info">
+                            <div class="category-icon">📚</div>
+                            <div class="category-details">
+                                <h3>Pendidikan</h3>
+                                <p>Fasilitas sekolah & beasiswa</p>
+                            </div>
+                        </div>
+                        <div class="category-amount">Rp 850K</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%"></div>
+                    </div>
+                    <div class="category-footer">
+                        <span class="percentage">85%</span>
+                        <span class="beneficiaries">5,200 siswa</span>
+                    </div>
+                </div>
+
+                <!-- Health -->
+                <div class="category-item">
+                    <div class="category-header">
+                        <div class="category-info">
+                            <div class="category-icon">🏥</div>
+                            <div class="category-details">
+                                <h3>Kesehatan</h3>
+                                <p>Klinik & program kesehatan</p>
+                            </div>
+                        </div>
+                        <div class="category-amount">Rp 680K</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 68%"></div>
+                    </div>
+                    <div class="category-footer">
+                        <span class="percentage">68%</span>
+                        <span class="beneficiaries">3,800 pasien</span>
+                    </div>
+                </div>
+
+                <!-- Infrastructure -->
+                <div class="category-item">
+                    <div class="category-header">
+                        <div class="category-info">
+                            <div class="category-icon">🏗️</div>
+                            <div class="category-details">
+                                <h3>Infrastruktur</h3>
+                                <p>Jalan & jembatan pedalaman</p>
+                            </div>
+                        </div>
+                        <div class="category-amount">Rp 520K</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 52%"></div>
+                    </div>
+                    <div class="category-footer">
+                        <span class="percentage">52%</span>
+                        <span class="beneficiaries">12 desa</span>
+                    </div>
+                </div>
+
+                <!-- Economic Empowerment -->
+                <div class="category-item">
+                    <div class="category-header">
+                        <div class="category-info">
+                            <div class="category-icon">💼</div>
+                            <div class="category-details">
+                                <h3>Pemberdayaan Ekonomi</h3>
+                                <p>Modal usaha & pelatihan</p>
+                            </div>
+                        </div>
+                        <div class="category-amount">Rp 320K</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 32%"></div>
+                    </div>
+                    <div class="category-footer">
+                        <span class="percentage">32%</span>
+                        <span class="beneficiaries">450 pengusaha</span>
+                    </div>
+                </div>
+
+                <!-- Disaster Relief -->
+                <div class="category-item">
+                    <div class="category-header">
+                        <div class="category-info">
+                            <div class="category-icon">🚨</div>
+                            <div class="category-details">
+                                <h3>Bantuan Bencana</h3>
+                                <p>Respons cepat tanggap bencana</p>
+                            </div>
+                        </div>
+                        <div class="category-amount">Rp 180K</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 18%"></div>
+                    </div>
+                    <div class="category-footer">
+                        <span class="percentage">18%</span>
+                        <span class="beneficiaries">2,300 korban</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fund Allocation Details -->
+        <section class="fund-allocation">
+            <h2>Detail Alokasi Dana</h2>
+            <div class="allocation-table">
+                <div class="allocation-item">
+                    <div class="allocation-label">Program Langsung</div>
+                    <div class="allocation-bar">
+                        <div class="allocation-fill" style="width: 85%"></div>
+                    </div>
+                    <div class="allocation-amount">85%</div>
+                </div>
+                <div class="allocation-item">
+                    <div class="allocation-label">Biaya Administrasi</div>
+                    <div class="allocation-bar">
+                        <div class="allocation-fill" style="width: 8%"></div>
+                    </div>
+                    <div class="allocation-amount">8%</div>
+                </div>
+                <div class="allocation-item">
+                    <div class="allocation-label">Biaya Penggalangan Dana</div>
+                    <div class="allocation-bar">
+                        <div class="allocation-fill" style="width: 5%"></div>
+                    </div>
+                    <div class="allocation-amount">5%</div>
+                </div>
+                <div class="allocation-item">
+                    <div class="allocation-label">Cadangan Dana</div>
+                    <div class="allocation-bar">
+                        <div class="allocation-fill" style="width: 2%"></div>
+                    </div>
+                    <div class="allocation-amount">2%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Reports -->
+        <section class="recent-reports">
+            <h2>Laporan Terbaru</h2>
+            <div class="reports-list">
+                <div class="report-item" onclick="openReportDetail('q4-2024')">
+                    <div class="report-icon">📊</div>
+                    <div class="report-details">
+                        <h3>Laporan Triwulan IV 2024</h3>
+                        <p>Ringkasan kegiatan dan dampak program CARE CRAFT periode Oktober-Desember 2024</p>
+                        <div class="report-meta">
+                            <span class="report-date">Desember 2024</span>
+                            <span class="report-size">2.4 MB</span>
+                        </div>
+                    </div>
+                    <div class="report-arrow">→</div>
+                </div>
+
+                <div class="report-item" onclick="openReportDetail('education-initiative')">
+                    <div class="report-icon">🎓</div>
+                    <div class="report-details">
+                        <h3>Inisiatif Pendidikan 2024</h3>
+                        <p>Program beasiswa dan pengembangan fasilitas pendidikan di wilayah terpencil</p>
+                        <div class="report-meta">
+                            <span class="report-date">November 2024</span>
+                            <span class="report-size">1.8 MB</span>
+                        </div>
+                    </div>
+                    <div class="report-arrow">→</div>
+                </div>
+
+                <div class="report-item" onclick="openReportDetail('emergency-response')">
+                    <div class="report-icon">🚑</div>
+                    <div class="report-details">
+                        <h3>Respons Tanggap Darurat</h3>
+                        <p>Laporan bantuan bencana alam di berbagai wilayah Indonesia</p>
+                        <div class="report-meta">
+                            <span class="report-date">Oktober 2024</span>
+                            <span class="report-size">3.1 MB</span>
+                        </div>
+                    </div>
+                    <div class="report-arrow">→</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Independent Audit -->
+        <section class="audit-section">
+            <h2>Audit Independen</h2>
+            <div class="audit-card">
+                <div class="audit-header">
+                    <div class="audit-icon">🔍</div>
+                    <div class="audit-title">
+                        <h3>Audit Laporan Keuangan 2024</h3>
+                        <p>Oleh Kantor Akuntan Publik Terdaftar</p>
+                    </div>
+                </div>
+                <div class="audit-status">
+                    <span class="status-badge verified">✓ Terverifikasi</span>
+                    <span class="audit-date">31 Desember 2024</span>
+                </div>
+                <button class="audit-download-btn" onclick="downloadAudit()">
+                    <span class="btn-icon">📄</span>
+                    <span class="btn-text">Unduh Laporan Audit</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Contact for Questions -->
+        <section class="contact-section">
+            <div class="contact-card">
+                <h3>Punya Pertanyaan?</h3>
+                <p>Jika Anda memiliki pertanyaan mengenai laporan transparansi ini, silakan hubungi tim kami.</p>
+                <button class="contact-btn" onclick="contactTeam()">
+                    <span class="btn-icon">💬</span>
+                    <span class="btn-text">Hubungi Tim</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="navbar fixed-bottom navbar-light bg-light border-top">
+        <div class="container-fluid">
+            <div class="navbar-nav w-100 justify-content-around">
+                <a class="nav-link text-center px-0" onclick="window.location.href='index.html'; scrollToTop();">
+                    <div class="nav-icon mb-1 fs-4">🏠</div>
+                    <div class="nav-label small fw-medium">Beranda</div>
+                </a>
+                <a class="nav-link text-center px-0" onclick="window.location.href='donation-detail.html'">
+                    <div class="nav-icon mb-1 fs-4">❤️</div>
+                    <div class="nav-label small fw-medium">Donasi</div>
+                </a>
+                <a class="nav-link text-center px-0" onclick="window.location.href='products-detail.html'">
+                    <div class="nav-icon mb-1 fs-4">🛍️</div>
+                    <div class="nav-label small fw-medium">Produk</div>
+                </a>
+                <a class="nav-link text-center px-0" onclick="window.location.href='profile.html'">
+                    <div class="nav-icon mb-1 fs-4">👤</div>
+                    <div class="nav-label small fw-medium">Profil</div>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <script src="script.js"></script>
+    <script src="script-report.js"></script>
+    <script src="script-report-jquery.js"></script>
+</body>
+</html>
